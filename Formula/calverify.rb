@@ -1,33 +1,36 @@
 class Calverify < Formula
   desc "Verify C2PA Content Credentials in media files"
   homepage "https://calverify.com"
-  version "0.2.0"
+  version "0.3.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/cam-carlson-llc/calvin-verify-cli/releases/download/v0.2.0/calverify-v0.2.0-aarch64-apple-darwin"
-      sha256 "f078a1ea5a81adb880355ec902ce9a5936803f82c736773616f33b5e792dbb8c"
+      url "https://github.com/cam-carlson-llc/calvin-verify-cli/releases/download/v0.3.0/calverify-v0.3.0-aarch64-apple-darwin"
+      sha256 "2c311dd30a29cdffc5b4498b95db69e7e4a995a8de265597112012da9c4e92ae"
     end
     on_intel do
-      url "https://github.com/cam-carlson-llc/calvin-verify-cli/releases/download/v0.2.0/calverify-v0.2.0-x86_64-apple-darwin"
-      sha256 "115d415d8b28bb8f2a9c3c6c6f89482a234119493cb44607f707c7ef4644408a"
+      url "https://github.com/cam-carlson-llc/calvin-verify-cli/releases/download/v0.3.0/calverify-v0.3.0-x86_64-apple-darwin"
+      sha256 "76215e8a0e19e2697d38ad62792d831d0948fc4ea70d4c6036e4beb2ce19de5f"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/cam-carlson-llc/calvin-verify-cli/releases/download/v0.2.0/calverify-v0.2.0-aarch64-unknown-linux-musl"
-      sha256 "32fb8edef8e28d70bc9a0edec6a7c1cdffd42fc76afa144def2e40b4c8373aa2"
+      url "https://github.com/cam-carlson-llc/calvin-verify-cli/releases/download/v0.3.0/calverify-v0.3.0-aarch64-unknown-linux-musl"
+      sha256 "0d8a203e93abc37f999769d9f244761fd02b8f87e04095f096cbe9dffd661365"
     end
     on_intel do
-      url "https://github.com/cam-carlson-llc/calvin-verify-cli/releases/download/v0.2.0/calverify-v0.2.0-x86_64-unknown-linux-musl"
-      sha256 "49678dfc0470a7b4cb0c5f2fabc2a887dbc96e93ca69b8dc445e2b61e258f6f4"
+      url "https://github.com/cam-carlson-llc/calvin-verify-cli/releases/download/v0.3.0/calverify-v0.3.0-x86_64-unknown-linux-musl"
+      sha256 "08b310492a693597fff4b495bf47cdfe5a3e797c1bac1edc36c002ecad5f2a84"
     end
   end
 
   def install
     bin.install Dir["calverify-v#{version}-*"].first => "calverify"
+    chmod 0755, bin/"calverify"
+    generate_completions_from_executable(bin/"calverify", "--completions")
+    (man1/"calverify.1").write Utils.safe_popen_read(bin/"calverify", "--man")
   end
 
   test do
