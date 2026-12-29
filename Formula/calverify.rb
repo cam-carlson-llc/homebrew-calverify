@@ -1,28 +1,28 @@
 class Calverify < Formula
   desc "Verify C2PA Content Credentials in media files"
   homepage "https://calverify.com"
-  version "0.4.0"
+  version "0.5.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/cam-carlson-llc/calvin-verify-cli/releases/download/v0.4.0/calverify-v0.4.0-aarch64-apple-darwin"
-      sha256 "6d51b828bd6e34df972a3fcf04d6fcf8e62bff89b96b72d4a57d244ac69517b7"
+      url "https://github.com/cam-carlson-llc/calvin-verify-cli/releases/download/v0.5.0/calverify-v0.5.0-aarch64-apple-darwin"
+      sha256 "044e9d63de0b5b2b305cdd9a4f04bbe3391ead0155a7e479f51a9e4ca4a00d54"
     end
     on_intel do
-      url "https://github.com/cam-carlson-llc/calvin-verify-cli/releases/download/v0.4.0/calverify-v0.4.0-x86_64-apple-darwin"
-      sha256 "8e0c3c5a38d04fdb9cb5234688c6dd9f79e57487787d62de88121a687d532c4f"
+      url "https://github.com/cam-carlson-llc/calvin-verify-cli/releases/download/v0.5.0/calverify-v0.5.0-x86_64-apple-darwin"
+      sha256 "18a1ce07e8b621d5ba2b118fb62752cf935b668fc8d696cfabd0bb26f7b42ad9"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/cam-carlson-llc/calvin-verify-cli/releases/download/v0.4.0/calverify-v0.4.0-aarch64-unknown-linux-musl"
-      sha256 "1f04bb59ec7422bd7dde7c279b4c84b226e2835da7ef166e198bf6cced9f9e2b"
+      url "https://github.com/cam-carlson-llc/calvin-verify-cli/releases/download/v0.5.0/calverify-v0.5.0-aarch64-unknown-linux-musl"
+      sha256 "9664fd6f72456a3b389b46ba8121b80dd2f652b49ce5b418eb517a508c6a1bfd"
     end
     on_intel do
-      url "https://github.com/cam-carlson-llc/calvin-verify-cli/releases/download/v0.4.0/calverify-v0.4.0-x86_64-unknown-linux-musl"
-      sha256 "6303217ab549e01bafb6ecc101081f39834eb94db3e8c72a4230dea77072811d"
+      url "https://github.com/cam-carlson-llc/calvin-verify-cli/releases/download/v0.5.0/calverify-v0.5.0-x86_64-unknown-linux-musl"
+      sha256 "7c7badb93151326a3a76a867d52ae854934ba3d371b40a93cd17bc7e431066e1"
     end
   end
 
